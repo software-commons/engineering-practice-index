@@ -1,0 +1,164 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "engineering-practice-index-fixture-trace-regression",
+  "edition": "0.1.0",
+  "source": "12ef171d0b47d5b904c5ac88b87da2b2dd4be39b481e23e9f21e416bae04a0ef",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Trace a changed requirement to a regression test on the proposed tree. A scoped exception applies only where the procedure permits one.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "engineering-practice-index/trace-regression",
+    "edition": "0.1.0",
+    "fields": {
+      "requirement": "string",
+      "tree": "string",
+      "allowException": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "trace-regression": {
+        "kind": "rule",
+        "explanation": "Trace a changed requirement to a regression test on the proposed tree. A scoped exception applies only where the procedure permits one.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "requirement": "string",
+          "tested": "string",
+          "passed": "boolean",
+          "scopedException": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "requirement"
+                },
+                {
+                  "field": "requirement"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "tested"
+                },
+                {
+                  "field": "tree"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "input": "passed"
+                },
+                {
+                  "all": [
+                    {
+                      "field": "allowException"
+                    },
+                    {
+                      "input": "scopedException"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/trace-regression/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/trace-regression/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/trace-regression/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requirement": {
+          "value": "accept-return",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "tree": {
+          "value": "r7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "allowException": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requirement": {
+          "value": "accept-return",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "tree": {
+          "value": "r7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "allowException": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

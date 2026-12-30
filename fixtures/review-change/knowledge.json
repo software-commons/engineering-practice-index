@@ -1,0 +1,170 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "engineering-practice-index-fixture-review-change",
+  "edition": "0.1.0",
+  "source": "c5efae28229c673fbebc25cded666d997081927d7c50350e7061d118bdb6a376",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Require the assigned role, an independent reviewer and the exact revision under review. The maximum review age is inclusive.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "engineering-practice-index/review-change",
+    "edition": "0.1.0",
+    "fields": {
+      "role": "string",
+      "revision": "string",
+      "maxAgeDays": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "review-change": {
+        "kind": "rule",
+        "explanation": "Require the assigned role, an independent reviewer and the exact revision under review. The maximum review age is inclusive.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "role": "string",
+          "reviewed": "string",
+          "ageDays": "integer",
+          "independent": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "role"
+                },
+                {
+                  "field": "role"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "reviewed"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "input": "independent"
+            },
+            {
+              "lte": [
+                {
+                  "const": 0
+                },
+                {
+                  "input": "ageDays"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "input": "ageDays"
+                },
+                {
+                  "field": "maxAgeDays"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/review-change/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/review-change/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/review-change/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "role": {
+          "value": "maintainer",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "revision": {
+          "value": "r7",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "maxAgeDays": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "role": {
+          "value": "maintainer",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "revision": {
+          "value": "r7",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "maxAgeDays": {
+          "value": 7,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
