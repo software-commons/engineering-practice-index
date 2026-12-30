@@ -1,0 +1,74 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/engineering-practice-index",
+  "mode": "index",
+  "predicates": {
+    "identity": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "review-change": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role",
+        "max-age-days"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "trace-regression": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role",
+        "requirement",
+        "tree",
+        "allow-exception"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "classify-refactor": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role",
+        "contract",
+        "minimum-pairs"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
+    }
+  }
+}

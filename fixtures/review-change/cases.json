@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "review-change",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "role": "maintainer",
+      "reviewed": "r7",
+      "ageDays": 1,
+      "independent": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "review-change",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "role": "maintainer",
+      "reviewed": "r6",
+      "ageDays": 1,
+      "independent": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "review-change",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "role": "maintainer",
+      "reviewed": "r7",
+      "ageDays": 7,
+      "independent": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "review-change",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "role": "maintainer",
+      "reviewed": "r7",
+      "ageDays": 1,
+      "independent": true
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

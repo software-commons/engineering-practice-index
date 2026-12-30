@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "classify-refactor",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "contract": "account-v2",
+      "pairs": 5,
+      "differences": 0,
+      "intent": "structural"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "classify-refactor",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "contract": "account-v2",
+      "pairs": 5,
+      "differences": 1,
+      "intent": "structural"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "classify-refactor",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "contract": "account-v2",
+      "pairs": 3,
+      "differences": 0,
+      "intent": "structural"
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "classify-refactor",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "contract": "account-v2",
+      "pairs": 5,
+      "differences": 0,
+      "intent": "structural"
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "trace-regression",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-regression",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r6",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-regression",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "passed": false,
+      "scopedException": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-regression",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  }
+]

@@ -2,7 +2,7 @@
 
 Compare repeatable ways to develop, review, test and maintain software.
 
-**Planned.** This charter describes intended work. It provides no dataset, implementation, qualification or release.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for review-change, trace-regression, classify-refactor. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
 
 ## Intended coverage
 

@@ -1,0 +1,154 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "engineering-practice-index-fixture-classify-refactor",
+  "edition": "0.1.0",
+  "source": "358a71cb97531302dbb23d25cd0848275b7db032335bc36ee71e4045e42ca412",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check a declared behavior-preserving refactor against the required behavioral contract and passing differential examples. Passing examples do not prove universal equivalence.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "engineering-practice-index/classify-refactor",
+    "edition": "0.1.0",
+    "fields": {
+      "contract": "string",
+      "minimumPairs": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "classify-refactor": {
+        "kind": "rule",
+        "explanation": "Check a declared behavior-preserving refactor against the required behavioral contract and passing differential examples. Passing examples do not prove universal equivalence.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "contract": "string",
+          "pairs": "integer",
+          "differences": "integer",
+          "intent": "string"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "contract"
+                },
+                {
+                  "field": "contract"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "intent"
+                },
+                {
+                  "const": "structural"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "minimumPairs"
+                },
+                {
+                  "input": "pairs"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "differences"
+                },
+                {
+                  "const": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/classify-refactor/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/classify-refactor/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/classify-refactor/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "contract": {
+          "value": "account-v2",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "minimumPairs": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "contract": {
+          "value": "account-v2",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "minimumPairs": {
+          "value": 3,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}
