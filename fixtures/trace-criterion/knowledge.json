@@ -1,0 +1,199 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "engineering-practice-index-fixture-trace-criterion",
+  "edition": "0.1.0",
+  "source": "e666f2f414c9077aa7383e44912ef81dc9d89f1c0061732a0a743b499793ea93",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Bind this regression to the changed requirement, its current acceptance criterion and the exact proposed tree. Even a permitted exception on this test cannot transfer from an older criterion. The result concerns traceability only.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "engineering-practice-index/trace-criterion",
+    "edition": "0.1.0",
+    "fields": {
+      "requirement": "string",
+      "tree": "string",
+      "currentCriterion": "string",
+      "allowException": "boolean"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "trace-criterion": {
+        "kind": "rule",
+        "explanation": "Bind this regression to the changed requirement, its current acceptance criterion and the exact proposed tree. Even a permitted exception on this test cannot transfer from an older criterion. The result concerns traceability only.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "requirement": "string",
+          "tested": "string",
+          "criterion": "string",
+          "testedCriterion": "string",
+          "passed": "boolean",
+          "scopedException": "boolean"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "requirement"
+                },
+                {
+                  "field": "requirement"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "tested"
+                },
+                {
+                  "field": "tree"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "criterion"
+                },
+                {
+                  "field": "currentCriterion"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "testedCriterion"
+                },
+                {
+                  "field": "currentCriterion"
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "input": "passed"
+                },
+                {
+                  "all": [
+                    {
+                      "field": "allowException"
+                    },
+                    {
+                      "input": "scopedException"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/trace-criterion/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/trace-criterion/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/trace-criterion/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requirement": {
+          "value": "accept-return",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "tree": {
+          "value": "r7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "currentCriterion": {
+          "value": "criterion-v2",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "allowException": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "requirement": {
+          "value": "accept-return",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "tree": {
+          "value": "r7",
+          "evidence": [
+            "fixture"
+          ]
+        },
+        "currentCriterion": {
+          "value": "criterion-v2",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "allowException": {
+          "value": true,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

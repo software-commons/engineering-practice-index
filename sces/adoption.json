@@ -85,6 +85,25 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "trace-criterion": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role",
+        "requirement",
+        "tree",
+        "current-criterion",
+        "allow-exception"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

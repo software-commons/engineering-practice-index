@@ -2,7 +2,9 @@
 
 Compare repeatable ways to develop, review, test and maintain software.
 
-The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for review-change, trace-regression, classify-refactor, apply-revision. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+The [adoption proposal](ADOPTION.md) includes executable, synthetic examples for review-change, trace-regression, classify-refactor, apply-revision, trace-criterion. The charter below describes intended coverage. Research, protected adoption, qualification and distribution remain open.
+
+The tree-level example cannot distinguish successive criteria. Use the separate criterion check when the requirement changes. See [the new cases](fixtures/trace-criterion/cases.json).
 
 ## Intended coverage
 

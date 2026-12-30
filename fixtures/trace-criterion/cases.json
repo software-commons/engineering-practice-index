@@ -1,0 +1,240 @@
+[
+  {
+    "operation": "trace-criterion",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v1",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": false,
+      "scopedException": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v1",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v1",
+      "testedCriterion": "criterion-v1",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v3",
+      "testedCriterion": "criterion-v3",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r6",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r8",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "reopen-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": false,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v1",
+      "passed": false,
+      "scopedException": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "criterion-v2",
+      "passed": true,
+      "scopedException": true
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "trace-criterion",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "requirement": "accept-return",
+      "tested": "r7",
+      "criterion": "criterion-v2",
+      "testedCriterion": "",
+      "passed": true,
+      "scopedException": false
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  }
+]
