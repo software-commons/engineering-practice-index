@@ -69,6 +69,22 @@
         "derived"
       ],
       "targeted_review": true
+    },
+    "apply-revision": {
+      "scope_dimensions": [
+        "procedure",
+        "revision",
+        "role",
+        "first-step"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "reported",
+        "descriptive",
+        "derived"
+      ],
+      "targeted_review": true
     }
   }
 }

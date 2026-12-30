@@ -1,0 +1,175 @@
+{
+  "contract": "software-commons/1.0",
+  "dataset": "engineering-practice-index-fixture-apply-revision",
+  "edition": "0.1.0",
+  "source": "b1352952f31744073cffbabac7df6357b4294b1bee7ebfb7f377826951950501",
+  "requires": [
+    "rule"
+  ],
+  "coverage": {
+    "scope": "Check approval and rollback readiness for the proposed revision. Both artifacts must precede application in the change log.",
+    "limitations": [
+      "Synthetic assumptions only. No real subject or release."
+    ],
+    "exclusions": {
+      "certification": "No qualified evidence or peer releases."
+    }
+  },
+  "schema": {
+    "id": "engineering-practice-index/apply-revision",
+    "edition": "0.1.0",
+    "fields": {
+      "revision": "string",
+      "firstStep": "integer"
+    }
+  },
+  "rules": {
+    "edition": "0.1.0",
+    "operations": {
+      "apply-revision": {
+        "kind": "rule",
+        "explanation": "Check approval and rollback readiness for the proposed revision. Both artifacts must precede application in the change log.",
+        "evidence": [
+          "fixture"
+        ],
+        "output": "boolean",
+        "inputs": {
+          "approved": "string",
+          "rollback": "string",
+          "approvalStep": "integer",
+          "rollbackStep": "integer",
+          "applyStep": "integer"
+        },
+        "expression": {
+          "all": [
+            {
+              "eq": [
+                {
+                  "input": "approved"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "input": "rollback"
+                },
+                {
+                  "field": "revision"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstStep"
+                },
+                {
+                  "input": "approvalStep"
+                }
+              ]
+            },
+            {
+              "lte": [
+                {
+                  "field": "firstStep"
+                },
+                {
+                  "input": "rollbackStep"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "approvalStep"
+                },
+                {
+                  "input": "applyStep"
+                }
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "input": "rollbackStep"
+                },
+                {
+                  "input": "applyStep"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "evidence": {
+    "fixture": {
+      "revision": "1",
+      "locator": "synthetic/apply-revision/fixture",
+      "status": "supported"
+    },
+    "premise": {
+      "revision": "1",
+      "locator": "synthetic/apply-revision/premise",
+      "status": "supported"
+    },
+    "conflict": {
+      "revision": "1",
+      "locator": "synthetic/apply-revision/conflict",
+      "status": "conflicting"
+    }
+  },
+  "records": [
+    {
+      "id": "premise",
+      "label": "premise",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": "build-8",
+          "evidence": [
+            "premise"
+          ]
+        },
+        "firstStep": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    },
+    {
+      "id": "conflict",
+      "label": "conflict",
+      "aliases": [],
+      "links": [],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "value": "build-8",
+          "evidence": [
+            "conflict"
+          ]
+        },
+        "firstStep": {
+          "value": 1,
+          "evidence": [
+            "fixture"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "operation": "apply-revision",
+    "case": "positive",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 7,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 3,
+      "applyStep": 4
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "conflict",
+    "inputs": {
+      "id": "conflict",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "conflicting",
+      "value": null
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 6,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 6,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-7",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "",
+      "approvalStep": 2,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 0,
+      "rollbackStep": 3,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "negative",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 0,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": false
+    }
+  },
+  {
+    "operation": "apply-revision",
+    "case": "boundary",
+    "inputs": {
+      "id": "premise",
+      "approved": "build-8",
+      "rollback": "build-8",
+      "approvalStep": 2,
+      "rollbackStep": 1,
+      "applyStep": 6
+    },
+    "expect": {
+      "status": "unqualified",
+      "value": true
+    }
+  }
+]

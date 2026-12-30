@@ -20,6 +20,7 @@ Track a changed requirement through review, regression testing and release. Comp
 - [review-change](fixtures/review-change/knowledge.json) — Require the assigned role, an independent reviewer and the exact revision under review. The maximum review age is inclusive. The conflict case disputes `revision`.
 - [trace-regression](fixtures/trace-regression/knowledge.json) — Trace a changed requirement to a regression test on the proposed tree. A scoped exception applies only where the procedure permits one. The conflict case disputes `requirement`.
 - [classify-refactor](fixtures/classify-refactor/knowledge.json) — Check a declared behavior-preserving refactor against the required behavioral contract and passing differential examples. Passing examples do not prove universal equivalence. The conflict case disputes `contract`.
+- [apply-revision](fixtures/apply-revision/knowledge.json) — Check approval and rollback readiness for the proposed revision. Both artifacts must precede application in the change log. The conflict case disputes `revision`.
 
 The supported state models a premise inside a synthetic fixture only.
 Source is SHA-256 of the compact, sorted JSON array containing the records array
