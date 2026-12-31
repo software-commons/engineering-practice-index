@@ -1,0 +1,47 @@
+{
+  "study": "EP-CONTROL-01",
+  "base": "6e3916c8f980e8ff7b2f80415944b5c089a15769",
+  "predecessor": null,
+  "research_snapshot": "registry/coverage/snapshots/ep-control-01.json",
+  "assessment": "research/change-authority/independent-review.md",
+  "discovery_closed": "2026-12-31T13:44:27Z",
+  "last_review_inspection": "2026-12-31T13:53:50Z",
+  "method": "Directed historical comparison of five consecutive clauses across two editions of NASA NPR 7150.2. Each procedure and edition pair counts once. Match Chapter 5 against the applicability matrix. Repeated passages share an issuer.",
+  "scope": "SWE-079 through SWE-083, revisions C and D. This assessment covers only the ten registered procedure leads. The earlier SWE-052 study concerns a different question and is outside these totals.",
+  "leads": [
+    "04b79e3e55c14fc4b7869a21b87ea4e6",
+    "18761c076dd34c2691990f258ec815f0",
+    "3c7c66f5597541299a7c1ac79c6a8ab6",
+    "43abb394ad014016ac645f3e1ca7311a",
+    "5188e4836cc54f3d8999ad828feda9ae",
+    "944bba85046d48bd987a38ac51d257b0",
+    "9c0cecbefbda487f9f5fdda8f3e7f55a",
+    "aabe925331f04872b9b1f1043ef7dbb9",
+    "baeee346ecb24a27ac98af819d303d47",
+    "c702a57a86ca4d29adb22ce133fa1f35"
+  ],
+  "investigation": {
+    "planned": 10,
+    "examined": 10,
+    "registered": 10
+  },
+  "depth": {
+    "conditional_identities_examined": 10,
+    "independent_readings": 10,
+    "class_positions": 60,
+    "support_bindings": 50,
+    "context_only_bindings": 2
+  },
+  "candidate_status": {
+    "pending-review": 10
+  },
+  "evidence_dispositions": 0,
+  "admitted": 0,
+  "selected": 0,
+  "unresolved": [
+    "Continuity between editions, source reuse and review of inspection provenance",
+    "Current applicability, actual delegations and item-level decisions"
+  ],
+  "access": "All twelve specified pages were inspected. An initial connection failure was resolved. Coverage of other notices and amendments remains unknown.",
+  "limits": "The retained candidate status records the discovery decision. Separate independent readings supply no disposition, selection, rule qualification or approval."
+}

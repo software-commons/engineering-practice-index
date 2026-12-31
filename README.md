@@ -77,6 +77,20 @@ These two claims remain provisional. Neither determines current
 applicability, approves a project or supplies evidence for the
 synthetic return policy above.
 
+## Who may change an item?
+
+A plan names a group that can approve a change. Does it also identify
+who can make the change at each level? Follow one item through
+[five historical procedures](research/change-authority/findings.md)
+in two editions. The [independent reading](research/change-authority/independent-review.md)
+checks how the class table applies and where the procedure leaves a
+project decision open.
+
+The [coverage assessment](registry/coverage/current.json) keeps the ten
+leads open. The author’s findings record the state before the separate
+review. Neither reading establishes current authority over a project or
+affects the synthetic examples.
+
 ## Intended coverage
 
 Objectives, steps, roles, artifacts and conditions for requirements work, code review, testing, refactoring and change management.

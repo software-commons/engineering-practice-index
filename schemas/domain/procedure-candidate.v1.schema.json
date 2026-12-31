@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provisional procedure lead, revision 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "campaign", "status", "reason", "claim", "claim_sha256"],
+  "properties": {
+    "schema": {"const": "procedure-candidate/1"},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "campaign": {"type": "string", "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"},
+    "status": {"const": "pending-review"},
+    "reason": {"type": "string", "pattern": "\\S"},
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "revision"],
+      "properties": {
+        "kind": {"const": "claim"},
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+        "revision": {"type": "integer", "minimum": 1, "maximum": 2147483647}
+      }
+    },
+    "claim_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}
