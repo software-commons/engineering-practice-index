@@ -125,6 +125,18 @@ class RefactorTests(unittest.TestCase):
             with patch.dict(refactor.PINS, {name: "0" * 64}), self.assertRaises(DataError):
                 refactor.inspect(packet())
 
+    def test_reject_deeply_nested_sample_before_copy(self):
+        cmd = [sys.executable, "-B", "-m", "examples.refactor"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "nested.json"
+            raw = encode(packet(samples=[]))
+            for depth in (550, 1500):
+                with self.subTest(depth=depth):
+                    path.write_bytes(raw.replace(b"[]", b"[" * depth + b"]" * depth))
+                    result = subprocess.run([*cmd, path, "--full"], capture_output=True, timeout=30)
+                    self.assertEqual((result.returncode, result.stdout), (2, b""))
+                    self.assertNotIn(b"Traceback", result.stderr)
+
     def test_command(self):
         cmd = [sys.executable, "-B", "-m", "examples.refactor"]
         examples = parse(subprocess.check_output(cmd, timeout=30))

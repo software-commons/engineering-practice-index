@@ -104,8 +104,10 @@ def inspect(report):
         raise ValueError("Use Commons Engine 1.1.1")
     if type(report) is not dict or report.keys() != FIELDS:
         raise ValueError("Expected exactly the documented refactor report fields")
-    return {"report": deepcopy(report), "review-change": review(report),
-            "classify-refactor": behavior(report)}
+    # Validate the bounded packet shape before copying any caller-supplied structure.
+    reviewed = review(report)
+    classified = behavior(report)
+    return {"report": deepcopy(report), "review-change": reviewed, "classify-refactor": classified}
 
 
 def examples():
