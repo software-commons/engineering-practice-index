@@ -1,0 +1,13 @@
+{
+  "schema": "procedure-candidate/1",
+  "campaign": "EP-CONTROL-01",
+  "id": "baeee346ecb24a27ac98af819d303d47",
+  "status": "pending-review",
+  "reason": "The dated clause and matrix were inspected. Independent verification and rights review remain open.",
+  "claim": {
+    "kind": "claim",
+    "id": "f1b57d639e4545e7aac79d5d5404f2db",
+    "revision": 1
+  },
+  "claim_sha256": "3c0a11df623c6ea41a47160bbc59066cd3ae278d02e29a69263b13aa87bc1013"
+}

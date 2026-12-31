@@ -1,0 +1,48 @@
+{
+  "campaign": "EP-CONTROL-01",
+  "base": "6e3916c8f980e8ff7b2f80415944b5c089a15769",
+  "predecessor_selection": null,
+  "brief": "research/change-authority/brief.md",
+  "planned_cutoff": "2026-12-31T14:30:00Z",
+  "last_source_inspection": "2026-12-31T13:44:27Z",
+  "population": {
+    "editions": [
+      "NPR-7150.2C",
+      "NPR-7150.2D"
+    ],
+    "procedures": [
+      "SWE-079",
+      "SWE-080",
+      "SWE-081",
+      "SWE-082",
+      "SWE-083"
+    ],
+    "unit": "One edition and procedure in the default matrix. Internal delegation and tailoring are scope checks. No individual grant was sampled.",
+    "class_columns": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ]
+  },
+  "discovery": "Reopen the NASA NODIS chapter and appendix views of the earlier two-edition screen. Keep each edition separate and reconcile its table and chapter by number, section and full operative text.",
+  "counts": {
+    "in_scope": 10,
+    "inspected": 10,
+    "candidate_status": {
+      "pending-review": 10
+    },
+    "class_cells": 60,
+    "marked": 50,
+    "blank": 10,
+    "unresolved_cells": 0,
+    "admitted": 0,
+    "selected": 0
+  },
+  "limitations": [
+    "The initial DNS failure was followed by successful direct inspection. Search completeness for notices and intervening authority remains unknown.",
+    "This snapshot covers the specified block only. Other clauses, current applicability, agreements, project controls and effectiveness remain outside the assessment."
+  ]
+}
