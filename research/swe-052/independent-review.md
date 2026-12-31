@@ -1,0 +1,46 @@
+# Independent review of SWE-052, Table 1
+
+**Both frozen claims are supported within their stated historical limits.** The edition changes the second endpoint. A record keyed only by the SWE number would lose that distinction. The evidence here concerns two propositions and their two supplied dependencies, all at revision 1. This provisional review neither assigns a disposition nor qualifies any product.
+
+| Binding | Direct reading of §3.12.1, fifth data row | Result |
+| --- | --- | --- |
+| [C archive](https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7150_002C_&page_name=ALL) · c9aa2634c7c643f18fd311301c7e47de | Requirements connect to software test procedures. The archive gives 2019-08-02 as the effective date and 2020-08-20 as cancellation. | Supports c17ce06705dd423e97d686ebadbf65af only as a reading of this obsolete edition. |
+| [D directive](https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7150_002D_/N_PR_7150_002D_.pdf#page=31) · b0cc124fb401417e97cf8ec138cae334 | Requirements connect to software verification(s). The cover gives 2022-03-08 as effective and 2027-03-08 as expiration. | Supports bd6949062fb04cb29628c09be9777d77 without selecting a verification method. |
+
+## Authority and scope
+
+Both exact public NODIS URLs returned HTTP 200 on direct HTTPS reads. The issuer, title, edition and effective date in each body agree with the registered identity. The complete C HTML body was 225,160 bytes. The D PDF was 566,622 bytes across 89 pages. Both SHA-256 values equal their source records. These are two editions of one issuer's directive. Shared provenance rules out independent corroboration. A separate publication date remains unverified.
+
+I checked the C archive header, P.2(a–g), §§2.2.1–2.2.5, 3.5.1 and 3.12.1, Appendix C §§C.2–C.3 and Table 2 row 052. The corresponding D citations resolve on pp. 1, 4–5, 17–18, 24, 31, 55–56 and 69. All supplied page and section references resolve. I also checked §3.1.11 in both texts (D p. 22).
+
+- P.2(g) makes the numbered obligation mandatory within its scope. The project manager must put the trace in place, record it and keep it up to date in both directions. The project manager is the named role. Section 2.2.3 allows internal delegation at a scale suited to the system. No inference about personal execution follows.
+- Section 3.5.1 uses the highest applicable classification for each system or subsystem. Table 1 groups A through C together and gives D and F separate columns. All three carry marks on row five. Table 2 locates 052 by section and SWE number, with marks for A, B, C, D and F. Its E cell is blank. No determination about duties for E under other provisions follows. The authority columns name who oversees tailoring and do not assign the endpoint obligation.
+- Sections 2.2 and 3.1.11 and Appendix C distinguish default invocation from approved tailoring. Advice on filling in the mapping matrix does not make the numbered duty discretionary. Approval that alters the row puts that case outside both claims.
+- P.2(a–b) limits reach to the covered NASA work and the extent of any applicable external instrument. The language alone cannot impose a general contractor duty. For existing programs and projects, P.2(c–d) requires phase determinations and approval. The Mission Directorate and Chief Engineer route for A through E differs from the Center CIO and NASA CIO route for F, including authorized delegation.
+- P.2(e) concerns the activities it enumerates. C uses 2004-09-27 for the retroactivity boundary despite its later effective date. D uses its effective date. I read “work” in each condition within P.2, without expanding that list or automatically excluding every later phase of a legacy program. Discretionary use for other investments and stricter requirements under P.2(e–f) preclude generalizing to every project.
+
+## Counterevidence and limitations
+
+C's archive marks the text obsolete. D P.6(a), p. 7 lists C under cancellations. I cannot resolve the intervening chronology from those entries. Neither statement depends on continuous authority or the rules in effect during that interval.
+
+On 2026-12-31 UTC I searched NODIS and the NASA domain for the two editions with SWE-052, changes, errata, correction, cancellation, amended text, interim directives, the 2020 date and a possible 7150.2E. I also searched both endpoint terms together. No controlling correction displacing either frozen row surfaced in the inspected material. Search coverage is limited. This leaves later editions, unindexed corrections and current status open.
+
+The following are adverse search leads only. The direct governing texts above determine the findings. Read-only public HTTPS checks of these mutable pages used invocation `exec-dce450b9-d5de-4088-9757-696a07595223` on 2026-12-31. Times are UTC and hashes cover each full response.
+
+| Lead | Challenge tested | Time and SHA-256 |
+| --- | --- | --- |
+| [Handbook C, §§1 and 3](https://swehb.nasa.gov/spaces/SWEHBVC/pages/50888903/SWE-052%2B-%2BBidirectional%2BTraceability) | A discussion focused on higher-level requirements could suggest that only that pair counts. Row five in the directive is a separate marked pair. | 01:15:14 · b96cefbd8fffd20d1081f6081e4f77d6c03de7213130b2d436ffa0d5919c4162 |
+| [Handbook D, §§1 and 3.5](https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695427/SWE-052%2B-%2BBidirectional%2BTraceability) | Test procedures appear in guidance and elsewhere in D, including §5.3.2(e), p. 40. This does not replace the endpoint printed on p. 31. Appendix A, p. 51 also distinguishes verification by its purpose. | 01:15:15 · dc14c555478c008bb411e27689835f4a489fa7d96a29571839abb97b85dc30c6 |
+| [SWE-052 revision history, C and D entries](https://swehb.nasa.gov/spaces/SITE/pages/81691034/SWE-052%2BHistory) | Tested a possible transcription error in the change of endpoint. No opposing correction was identified here. | 01:15:16 · edfc9cf7f86db373e1e1ace2c4979bdd4b1fffc098d38053409d6953a0a24755 |
+
+No competing governing reading remained for either bounded assertion. Whether particular tests are necessary or sufficient, whether two endpoints are equivalent in practice and what a real project did are untested. Source redistribution, eligibility, downstream uses and publication are outside this review. A correction affecting meaning, a changed digest, access failure, dispute or scope expansion requires renewed review. Revisit D by its printed expiry and C by the supplied annual historical checkpoint.
+
+## Replay
+
+Execution `01a2c9a5-2fba-76b0-aa08-1170bde03e82` used a separate Codex context and the model identified in the verification records. The reviewer had the six frozen inputs and no research findings. The [plan](independent-brief.md) was recorded before discovery. Its SHA-256 is `78ef4ce9a4271362682d16d9c4638a9ca899a87ce63bdf4d2cfe8d385ffd89a8`.
+
+1. Check the six exact inputs by hashing their original bytes. Serialize the relative-path to SHA-256 map as sorted compact UTF-8 JSON with one trailing LF. Match the plan digest for the packet.
+2. Send an HTTPS GET with identity encoding to each exact URL in the [inspection trace](../../sces/artifacts/swe-052/independent-inspection.jsonl). Check the final URL, response status and raw SHA-256 before parsing. The initial network sandbox DNS failure supplied no evidence. Fresh network-enabled reads succeeded. C surrounding text was checked again at 01:12:04 UTC in `exec-0b353a5e-a804-4e90-af95-957dc5dd91a7`. D pages 31, 56 and 69 were rendered in memory with Poppler at 92 dpi and checked visually at 01:13:04 UTC in `exec-e3cd85b9-3356-407c-b155-14fe1a452549`. These additional reads matched the same hashes. No source copy is included.
+3. For C, use Python HTMLParser and give each table row its own line. Mark cell boundaries before normalizing whitespace and retain empty cells. The first parser attempt missed the header because a delimiter abutted the cell text. Adding spaces around separators and recognizing block boundaries fixed the extraction. For D, use pypdf layout extraction. Join the wrapped first class header and assign each mark by its column position. Match the Table 2 marks on p. 69 to single-letter class columns on p. 56 within one character. Check against the rendered layout.
+4. Count six data rows in each Table 1, excluding the header and note. Take row five, expand marked groups, then independently compare to Appendix C row 052. Split the normalized lowercase pair at the connector “ to the ” and hash the UTF-8 second endpoint without a newline. Compare to the claim value. Match the numbered clause, direction, actor, anchor, edition, date and class dimensions. The untailored baseline is a scope choice checked against the governing clauses. Evaluate conditions and limitations by reading the cited passages.
+5. The [recomputation](../../sces/artifacts/swe-052/independent-recomputation.json) matched both values, all 11 scope fields per claim and all ten in-scope class memberships. For each claim six adverse alternatives failed to match as expected. These swapped the edition or endpoint, selected row four or six, added E or omitted F. Row six repeats the fifth row's marks, so marks alone cannot identify the pair. All 12 adverse checks were graded. No actionable rule, interpreter or release was tested.
