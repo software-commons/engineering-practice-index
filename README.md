@@ -46,6 +46,17 @@ Supply exactly those fields in UTF-8 JSON up to 64 KiB. Identifiers are case sen
 
 Use `"conflict"` for `regressionRecord` to dispute the requirement in the tree check or for `criterionRecord` to dispute the current criterion in the other check. Inspect each status and unknown field even if another condition settles the Boolean result. An unmapped test leaves a gap outside the Engine. A disputed premise can produce a null value inside it. Add `--full` for exact requests, original results, traces and fixture identities. These examples issue no approval or release decision.
 
+## Does the refactor preserve the saved account name?
+
+A reviewer signs the proposed revision on day 10. On day 17 that review
+can still meet the age limit, even when the new implementation reports
+success and loses the update. Conversely, a second account belonging to
+the author cannot supply independent review even when all samples agree.
+
+Run `python -B -m examples.refactor` with the same Engine setup. See
+[the refactor exercise](examples/refactor.md) for the inputs, ten scenarios
+and a way to inspect the two checks separately.
+
 ## What changed between two editions?
 
 The [SWE-052 comparison](research/swe-052/findings.md) follows the
