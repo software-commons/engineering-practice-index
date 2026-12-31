@@ -6,6 +6,46 @@ The [adopted review process](ADOPTION.md) includes executable, synthetic example
 
 The tree-level example cannot distinguish successive criteria. Use the separate criterion check when the requirement changes. See [the new cases](fixtures/trace-criterion/cases.json).
 
+## Trace a test across a requirement change
+
+From a checkout with [Commons Engine 1.1.1](ADOPTION.md#records-and-replay) on the Python path, run these offline examples.
+
+```sh
+python -B -m examples.trace
+python -B -m examples.trace --full
+```
+
+In this synthetic return policy, `criterion-v1` checks for a receipt. The current `criterion-v2` also requires a return within 30 days. Both rules expect requirement `accept-return` and tree `r7`. The example maps the exact test name and revision to what the test exercised.
+
+| Test | Revision | Exercised | Tree check | Criterion check |
+| --- | --- | --- | --- | --- |
+| `receipt-age` | `1` | v1 | true | false |
+| `receipt-age` | `2` | v2 | true | true |
+| `receipt-only` | `2` | v1 | true | false |
+| `receipt-age` | `3` | unmapped | true | no request |
+
+The table assumes a passing run on `r7`, a request for `criterion-v2` and both premise records. The first test can pass on the current tree without exercising the new limit. A scoped exception on that older test cannot supply the missing coverage.
+
+Try one report by saving the following as `report.json` and running `python -B -m examples.trace report.json`. Change `revision` to `"2"` to change the test. Change `criterion` to `"criterion-v1"` to request an obsolete criterion even with that newer test.
+
+```json
+{
+  "requirement": "accept-return",
+  "tested": "r7",
+  "criterion": "criterion-v2",
+  "check": "receipt-age",
+  "revision": "1",
+  "passed": true,
+  "scopedException": false,
+  "regressionRecord": "premise",
+  "criterionRecord": "premise"
+}
+```
+
+Supply exactly those fields in UTF-8 JSON up to 64 KiB. Identifiers are case sensitive and revisions are strings. The pass and exception flags are supplied observations. This example runs no tests of a real return policy and verifies no authorization.
+
+Use `"conflict"` for `regressionRecord` to dispute the requirement in the tree check or for `criterionRecord` to dispute the current criterion in the other check. Inspect each status and unknown field even if another condition settles the Boolean result. An unmapped test leaves a gap outside the Engine. A disputed premise can produce a null value inside it. Add `--full` for exact requests, original results, traces and fixture identities. These examples issue no approval or release decision.
+
 ## Intended coverage
 
 Objectives, steps, roles, artifacts and conditions for requirements work, code review, testing, refactoring and change management.
