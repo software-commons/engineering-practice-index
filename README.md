@@ -46,6 +46,18 @@ Supply exactly those fields in UTF-8 JSON up to 64 KiB. Identifiers are case sen
 
 Use `"conflict"` for `regressionRecord` to dispute the requirement in the tree check or for `criterionRecord` to dispute the current criterion in the other check. Inspect each status and unknown field even if another condition settles the Boolean result. An unmapped test leaves a gap outside the Engine. A disputed premise can produce a null value inside it. Add `--full` for exact requests, original results, traces and fixture identities. These examples issue no approval or release decision.
 
+## What changed between two editions?
+
+The [SWE-052 comparison](research/swe-052/findings.md) follows the
+fifth traceability pair through two editions of NASA's software
+engineering requirements. The identifier stays the same, but the
+named endpoint changes. Compare the [independent reading](research/swe-052/independent-review.md)
+and its boundary cases before reusing either historical finding.
+
+These two claims remain provisional. Neither determines current
+applicability, approves a project or supplies evidence for the
+synthetic return policy above.
+
 ## Intended coverage
 
 Objectives, steps, roles, artifacts and conditions for requirements work, code review, testing, refactoring and change management.
