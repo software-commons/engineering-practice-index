@@ -46,6 +46,14 @@ Supply exactly those fields in UTF-8 JSON up to 64 KiB. Identifiers are case sen
 
 Use `"conflict"` for `regressionRecord` to dispute the requirement in the tree check or for `criterionRecord` to dispute the current criterion in the other check. Inspect each status and unknown field even if another condition settles the Boolean result. An unmapped test leaves a gap outside the Engine. A disputed premise can produce a null value inside it. Add `--full` for exact requests, original results, traces and fixture identities. These examples issue no approval or release decision.
 
+## Does the build match the reviewed change?
+
+A review and a passing test both name tree `r7`. The change log names
+`build-8`. What connects them? Run `python -B -m examples.change other-run`
+to see three true fixture answers alongside a missing link to the exact
+test run. The [change log exercise](examples/change.md) also checks a
+scoped exception and the rollback plan for that build.
+
 ## Does the refactor preserve the saved account name?
 
 A reviewer signs the proposed revision on day 10. On day 17 that review
